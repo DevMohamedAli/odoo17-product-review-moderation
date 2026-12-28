@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_review_viewer,review viewer,model_product_review,group_review_viewer,1,0,0,0
+access_review_moderator,review moderator,model_product_review,group_review_moderator,1,1,0,0
+access_review_admin,review admin,model_product_review,base.group_system,1,1,1,1

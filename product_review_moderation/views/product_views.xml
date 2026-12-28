@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- product form: rating at a glance for sales and marketing -->
+    <record id="product_template_form_reviews" model="ir.ui.view">
+        <field name="name">product.template.form.reviews</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_reviews" type="object" class="oe_stat_button" icon="fa-star"
+                        groups="product_review_moderation.group_review_viewer">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="review_rating_avg" widget="float" digits="[3,1]"/> / 5
+                        </span>
+                        <span class="o_stat_text"><field name="review_count"/> Reviews</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- customer form: the reviews this customer wrote -->
+    <record id="partner_form_reviews" model="ir.ui.view">
+        <field name="name">res.partner.form.reviews</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_product_reviews" type="object" class="oe_stat_button" icon="fa-star-half-o"
+                        groups="product_review_moderation.group_review_viewer" invisible="product_review_count == 0">
+                    <field name="product_review_count" widget="statinfo" string="Reviews"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

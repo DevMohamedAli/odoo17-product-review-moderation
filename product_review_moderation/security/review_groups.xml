@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_review" model="ir.module.category">
+        <field name="name">Product Reviews</field>
+        <field name="sequence">49</field>
+    </record>
+    <!-- sales, marketing, management: read every review and the reports -->
+    <record id="group_review_viewer" model="res.groups">
+        <field name="name">Viewer</field>
+        <field name="comment">Sees the reviews, their reports and the average rating of each product, without editing.</field>
+        <field name="category_id" ref="module_category_review"/>
+    </record>
+    <!-- marketing: publishes, rejects and answers -->
+    <record id="group_review_moderator" model="res.groups">
+        <field name="name">Moderator</field>
+        <field name="comment">Publishes or rejects reviews with an internal reason, and writes the public reply shown on the website.</field>
+        <field name="category_id" ref="module_category_review"/>
+        <field name="implied_ids" eval="[(4, ref('group_review_viewer'))]"/>
+    </record>
+    <!-- the website integration user only -->
+    <record id="group_review_api" model="res.groups">
+        <field name="name">Website integration (technical)</field>
+        <field name="comment">Only for the user the website connects with: submits customer reviews. Do not give it to staff.</field>
+        <field name="category_id" ref="module_category_review"/>
+    </record>
+    <!-- sales managers read the reviews from day one; administrators moderate -->
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_review_viewer'))]"/>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_review_moderator'))]"/>
+    </record>
+</odoo>

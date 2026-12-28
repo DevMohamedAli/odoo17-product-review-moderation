@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- 0 = every review waits for a moderator (default); 4 = auto-publish 4-5 stars that have no comment.
+         product_review_moderation.require_purchase (unset = False) and .excluded_partner_ids (unset = none)
+         are set from Settings. -->
+    <record id="param_auto_approve" model="ir.config_parameter">
+        <field name="key">product_review_moderation.auto_approve_min_rating</field>
+        <field name="value">0</field>
+    </record>
+</odoo>

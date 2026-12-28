@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.product.review</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Product reviews" name="product_review_setting_container">
+                    <setting id="review_auto_approve" string="Auto-publish from (stars)"
+                             help="0 = every review waits for a moderator. Reviews with a comment always wait.">
+                        <field name="review_auto_approve_min_rating"/>
+                    </setting>
+                    <setting id="review_require_purchase"
+                             help="Refuse reviews from customers without a confirmed order containing the product.">
+                        <field name="review_require_purchase"/>
+                    </setting>
+                    <setting id="review_excluded_partners" string="Partners that may not review"
+                             help="Comma-separated contact IDs, e.g. your own ordering accounts.">
+                        <field name="review_excluded_partner_ids" placeholder="e.g. 7, 12"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

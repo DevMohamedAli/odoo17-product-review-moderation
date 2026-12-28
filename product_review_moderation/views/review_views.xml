@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- list: the moderation queue and the archive -->
+    <record id="view_review_tree" model="ir.ui.view">
+        <field name="name">product.review.tree</field>
+        <field name="model">product.review</field>
+        <field name="arch" type="xml">
+            <tree string="Product Reviews" decoration-danger="is_low" decoration-muted="state == 'rejected'"
+                  decoration-info="state == 'pending'">
+                <field name="create_date" string="Date" widget="date"/>
+                <field name="product_tmpl_id"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="stars" string="Rating"/>
+                <field name="rating" optional="hide"/>
+                <field name="title"/>
+                <field name="comment" optional="show"/>
+                <field name="partner_id"/>
+                <field name="partner_ref" optional="hide"/>
+                <field name="order_id" optional="hide"/>
+                <field name="is_low" column_invisible="1"/>
+                <field name="reply" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'"
+                       decoration-warning="state == 'pending'" decoration-danger="state == 'rejected'"/>
+                <button name="action_approve" type="object" string="Publish" icon="fa-check" class="text-success"
+                        invisible="state == 'approved'" groups="product_review_moderation.group_review_moderator"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- kanban: cards grouped by state for the daily review -->
+    <record id="view_review_kanban" model="ir.ui.view">
+        <field name="name">product.review.kanban</field>
+        <field name="model">product.review</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" group_create="false" group_delete="false"
+                    group_edit="false" records_draggable="false" quick_create="false">
+                <field name="state"/>
+                <field name="rating"/>
+                <field name="stars"/>
+                <field name="is_low"/>
+                <field name="title"/>
+                <field name="comment"/>
+                <field name="author_name"/>
+                <field name="product_tmpl_id"/>
+                <field name="create_date"/>
+                <field name="reply"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click o_kanban_record_has_image_fill {{ record.is_low.raw_value ? 'border-danger' : '' }}">
+                            <div class="oe_kanban_details">
+                                <div class="d-flex justify-content-between">
+                                    <strong class="text-truncate"><field name="product_tmpl_id"/></strong>
+                                    <span t-attf-class="fw-bold {{ record.is_low.raw_value ? 'text-danger' : 'text-warning' }}"
+                                          style="letter-spacing:1px"><field name="stars"/></span>
+                                </div>
+                                <div t-if="record.title.raw_value" class="fw-bold mt-1"><field name="title"/></div>
+                                <div t-if="record.comment.raw_value" class="text-muted small mt-1"
+                                     style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">
+                                    <field name="comment"/>
+                                </div>
+                                <div class="d-flex justify-content-between small mt-2">
+                                    <span><i class="fa fa-user me-1" title="Display name"/><field name="author_name"/></span>
+                                    <span><field name="create_date" widget="date"/></span>
+                                </div>
+                                <div t-if="record.reply.raw_value" class="small mt-1 text-success">
+                                    <i class="fa fa-reply me-1" title="Public reply"/>Replied
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- form: read, publish / reject, answer -->
+    <record id="view_review_form" model="ir.ui.view">
+        <field name="name">product.review.form</field>
+        <field name="model">product.review</field>
+        <field name="arch" type="xml">
+            <form string="Product Review" create="false">
+                <header>
+                    <button name="action_approve" type="object" string="Publish" class="btn-primary"
+                            invisible="state == 'approved'" groups="product_review_moderation.group_review_moderator"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-secondary"
+                            invisible="state == 'rejected'" groups="product_review_moderation.group_review_moderator"
+                            confirm="The review will be hidden from the website. Did you write the rejection reason?"/>
+                    <button name="action_reset" type="object" string="Back to Review"
+                            invisible="state == 'pending'" groups="product_review_moderation.group_review_moderator"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_product" type="object" class="oe_stat_button" icon="fa-cube">
+                            <div class="o_stat_info"><span class="o_stat_text">Product</span></div>
+                        </button>
+                    </div>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="not is_low">
+                        Low rating: contact the customer if needed. The public reply is shown under the review on the website.
+                    </div>
+                    <div class="oe_title">
+                        <h1 class="text-warning" style="letter-spacing:2px"><field name="stars" readonly="1"/></h1>
+                        <h3><field name="title" readonly="1" placeholder="No title"/></h3>
+                    </div>
+                    <group>
+                        <group string="Review">
+                            <field name="product_tmpl_id" readonly="1"/>
+                            <field name="product_id" readonly="1" optional="hide"/>
+                            <field name="categ_id" readonly="1"/>
+                            <field name="rating" readonly="1"/>
+                            <field name="create_date" string="Review date" readonly="1"/>
+                            <field name="edited" readonly="1" invisible="not edited"/>
+                            <field name="is_low" invisible="1"/>
+                        </group>
+                        <group string="Customer">
+                            <field name="partner_id" readonly="1"/>
+                            <field name="partner_ref" readonly="1"/>
+                            <field name="partner_phone" readonly="1" widget="phone"/>
+                            <field name="author_name" groups="product_review_moderation.group_review_moderator"/>
+                            <field name="order_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Comment">
+                        <field name="comment" readonly="1" nolabel="1" colspan="2" placeholder="No comment"/>
+                    </group>
+                    <notebook>
+                        <page string="Public Reply" name="reply">
+                            <field name="reply" placeholder="Thank you for your review! ... (shown publicly under the review)"/>
+                            <group>
+                                <field name="reply_user_id"/>
+                                <field name="reply_date"/>
+                            </group>
+                        </page>
+                        <page string="Moderation" name="moderation">
+                            <group>
+                                <field name="reject_reason" placeholder="Rejection reason: not shown to the customer"/>
+                                <field name="approved_user_id"/>
+                                <field name="approved_date"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_review_search" model="ir.ui.view">
+        <field name="name">product.review.search</field>
+        <field name="model">product.review</field>
+        <field name="arch" type="xml">
+            <search string="Search Reviews">
+                <field name="product_tmpl_id"/>
+                <field name="partner_id"/>
+                <field name="categ_id"/>
+                <field name="comment" string="Review text" filter_domain="['|', ('title', 'ilike', self), ('comment', 'ilike', self)]"/>
+                <filter name="pending" string="Pending Review" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Published" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="low" string="Low Ratings (1-2)" domain="[('is_low', '=', True)]"/>
+                <filter name="top" string="5 Stars" domain="[('rating', '=', 5)]"/>
+                <filter name="with_comment" string="With Comment" domain="[('comment', '!=', False)]"/>
+                <filter name="no_reply" string="Without Reply" domain="[('reply', '=', False)]"/>
+                <separator/>
+                <filter name="this_month" string="This Month"
+                        domain="[('create_date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="date" string="Review Date" date="create_date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_categ" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_rating" string="Stars" context="{'group_by': 'rating'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- reports -->
+    <record id="view_review_pivot" model="ir.ui.view">
+        <field name="name">product.review.pivot</field>
+        <field name="model">product.review</field>
+        <field name="arch" type="xml">
+            <pivot string="Review Analysis" sample="1">
+                <field name="categ_id" type="row"/>
+                <field name="rating" type="col"/>
+                <field name="review_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_review_graph" model="ir.ui.view">
+        <field name="name">product.review.graph</field>
+        <field name="model">product.review</field>
+        <field name="arch" type="xml">
+            <graph string="Reviews over Time" type="bar" stacked="1" sample="1">
+                <field name="create_date" interval="month"/>
+                <field name="rating"/>
+                <field name="review_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_reviews_pending" model="ir.actions.act_window">
+        <field name="name">To Review</field>
+        <field name="res_model">product.review</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No review is waiting for moderation</p>
+            <p>Reviews arrive from the website and stay hidden until they are published here.</p>
+        </field>
+    </record>
+
+    <record id="action_reviews_all" model="ir.actions.act_window">
+        <field name="name">Product Reviews</field>
+        <field name="res_model">product.review</field>
+        <field name="view_mode">kanban,tree,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No reviews yet</p>
+        </field>
+    </record>
+
+    <record id="action_reviews_report" model="ir.actions.act_window">
+        <field name="name">Review Analysis</field>
+        <field name="res_model">product.review</field>
+        <field name="view_mode">pivot,graph,tree</field>
+        <field name="context">{'search_default_approved': 1}</field>
+    </record>
+
+    <!-- products by rating: best and worst rated, what waits for review -->
+    <record id="view_product_rating_tree" model="ir.ui.view">
+        <field name="name">product.template.rating.tree</field>
+        <field name="model">product.template</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree string="Product Ratings" create="false" decoration-danger="review_rating_avg &gt; 0 and review_rating_avg &lt; 3">
+                <field name="default_code"/>
+                <field name="name"/>
+                <field name="categ_id"/>
+                <field name="review_rating_avg" widget="float" digits="[3,1]"/>
+                <field name="review_count" sum="Total"/>
+                <field name="review_pending_count" sum="Total"/>
+                <button name="action_view_reviews" type="object" string="Reviews" icon="fa-star"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_products_rating" model="ir.actions.act_window">
+        <field name="name">Product Ratings</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_product_rating_tree"/>
+        <field name="domain">['|', ('review_count', '&gt;', 0), ('review_pending_count', '&gt;', 0)]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

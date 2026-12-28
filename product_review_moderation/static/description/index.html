@@ -1,0 +1,53 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Product Review Moderation</h2>
+        <h3 class="oe_slogan">Product ratings and reviews sent by an external website: moderation queue, public reply, reports.</h3>
+        <div class="oe_demo oe_screenshot"><img src="banner.png" alt="Product Review Moderation"/></div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <p>For shops whose website is not Odoo&#x27;s own Website app. The website sends customer reviews (1-5 stars, optional title and comment) to Odoo through one RPC method; every new or edited review waits in a moderation queue. A moderator publishes it, rejects it with an internal reason, or writes a public reply. Sales and marketing see the average rating on the product, the reviews on the customer, and reports by product, category, rating and month.</p><p>The website then reads the published reviews (product.review with website_published = True) and the product averages through RPC. The module has no website pages of its own.</p>
+            <h3>Features</h3>
+            <ul>
+                <li>Own *Reviews* app: *To Review* queue, *All Reviews* (kanban by status, list, form, pivot, graph), reports *Review Analysis* and *Product Ratings*.</li>
+                <li>One review per customer and product; an edit from the website sends the review back to moderation and marks it *Edited*.</li>
+                <li>RPC method product.review.service.submit(partner_id, product_id, rating, title, comment) returning {ok, error, id, state}; error codes review_bad_rating, review_too_long, review_product_unknown, review_not_purchased.</li>
+                <li>HTML is stripped from title, comment and reply; title max 80, comment max 1500 characters.</li>
+                <li>Display name for the website built as first name + initial (&quot;Jane D.&quot;), never a phone number or e-mail.</li>
+                <li>Link to the latest confirmed sales order that contains the product (proof of purchase).</li>
+                <li>Low ratings (1-2 stars) highlighted; public reply with author and date; chatter on each review.</li>
+                <li>Stat buttons on the product (average / count) and on the customer (number of reviews).</li>
+                <li>Settings: auto-publish short praise from N stars, only buyers may review, contacts that may not review.</li>
+                <li>Groups: *Viewer* (Sales managers get it), *Moderator* (Administrators get it), *Website integration (technical)*.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+        <div class="oe_row oe_spaced">
+            <h3 class="oe_slogan">Moderation queue (kanban by status)</h3>
+            <div class="oe_demo oe_screenshot"><img src="screenshot_1.png" alt="Moderation queue (kanban by status)"/></div>
+        </div>
+        <div class="oe_row oe_spaced">
+            <h3 class="oe_slogan">Review form with public reply</h3>
+            <div class="oe_demo oe_screenshot"><img src="screenshot_2.png" alt="Review form with public reply"/></div>
+        </div>
+        <div class="oe_row oe_spaced">
+            <h3 class="oe_slogan">Product ratings report</h3>
+            <div class="oe_demo oe_screenshot"><img src="screenshot_3.png" alt="Product ratings report"/></div>
+        </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <p>Odoo 17.0 Community. Depends on: sale, mail (Odoo Community). License: LGPL-3.</p>
+            <p>Author: Mohamed Ali Abohsan.
+               Source and documentation: <a href="https://github.com/DevMohamedAli/odoo17-product-review-moderation">github.com/DevMohamedAli/odoo17-product-review-moderation</a></p>
+        </div>
+    </div>
+</section>

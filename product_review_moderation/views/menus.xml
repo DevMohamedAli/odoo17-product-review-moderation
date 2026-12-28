@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- own app for marketing and sales -->
+    <menuitem id="menu_root" name="Reviews" sequence="48" web_icon="product_review_moderation,static/description/icon.png"
+              groups="product_review_moderation.group_review_viewer"/>
+    <menuitem id="menu_pending" name="To Review" parent="menu_root" action="action_reviews_pending" sequence="10"/>
+    <menuitem id="menu_all" name="All Reviews" parent="menu_root" action="action_reviews_all" sequence="20"/>
+    <menuitem id="menu_reports" name="Reporting" parent="menu_root" sequence="30"/>
+    <menuitem id="menu_report_analysis" name="Review Analysis" parent="menu_reports" action="action_reviews_report"
+              sequence="10"/>
+    <menuitem id="menu_report_products" name="Product Ratings" parent="menu_reports" action="action_products_rating"
+              sequence="20"/>
+    <!-- and next to the products in Sales -->
+    <menuitem id="menu_sale_reviews" name="Product Reviews" parent="sale.product_menu_catalog"
+              action="action_reviews_all" sequence="90" groups="product_review_moderation.group_review_viewer"/>
+</odoo>

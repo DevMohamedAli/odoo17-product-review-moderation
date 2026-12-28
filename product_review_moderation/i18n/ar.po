@@ -1,0 +1,716 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_review_moderation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 13:15+0000\n"
+"PO-Revision-Date: 2026-12-28 13:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_res_config_settings__review_auto_approve_min_rating
+msgid ""
+"0 = every review waits for a moderator. 4 = reviews of 4 or 5 stars without "
+"a comment are published at once. A review with a written comment always "
+"waits for a moderator."
+msgstr "0 = كل تقييم ينتظر المشرف. 4 = التقييمات بأربع أو خمس نجوم بدون تعليق تُنشر مباشرة. التقييم الذي فيه تعليق مكتوب ينتظر المشرف دائماً."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.res_config_settings_view_form
+msgid ""
+"0 = every review waits for a moderator. Reviews with a comment always wait."
+msgstr "0 = كل تقييم ينتظر المشرف. التقييمات التي فيها تعليق تنتظر دائماً."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "5 Stars"
+msgstr "5 نجوم"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_kanban
+msgid "<i class=\"fa fa-reply me-1\" title=\"Public reply\"/>Replied"
+msgstr "<i class=\"fa fa-reply me-1\" title=\"الرد العلني\"/>تم الرد"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_kanban
+msgid "<i class=\"fa fa-user me-1\" title=\"Display name\"/>"
+msgstr "<i class=\"fa fa-user me-1\" title=\"الاسم الظاهر\"/>"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "<span class=\"o_stat_text\">Product</span>"
+msgstr "<span class=\"o_stat_text\">المنتج</span>"
+
+#. module: product_review_moderation
+#: model:ir.model.constraint,message:product_review_moderation.constraint_product_review_partner_product_unique
+msgid "A customer can review a product only once."
+msgstr "يمكن للعميل تقييم المنتج مرة واحدة فقط."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: product_review_moderation
+#: model:ir.ui.menu,name:product_review_moderation.menu_all
+msgid "All Reviews"
+msgstr "كل التقييمات"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_res_config_settings__review_auto_approve_min_rating
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.res_config_settings_view_form
+msgid "Auto-publish from (stars)"
+msgstr "النشر التلقائي من (نجوم)"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_product__review_rating_avg
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_template__review_rating_avg
+msgid "Average rating"
+msgstr "متوسط التقييم"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Back to Review"
+msgstr "إعادة للمراجعة"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_res_config_settings__review_excluded_partner_ids
+msgid ""
+"Comma-separated contact IDs (e.g. your own ordering accounts). Their "
+"reviews, and those of their contacts, are refused."
+msgstr "أرقام جهات الاتصال (المعرّفات) مفصولة بفواصل، مثل حسابات الطلب الخاصة بشركتك. تُرفض تقييماتها وتقييمات جهات الاتصال التابعة لها."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.res_config_settings_view_form
+msgid "Comma-separated contact IDs, e.g. your own ordering accounts."
+msgstr "معرّفات جهات الاتصال مفصولة بفواصل، مثل حسابات الطلب الخاصة بشركتك."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__comment
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Comment"
+msgstr "التعليق"
+
+#. module: product_review_moderation
+#: model:ir.model,name:product_review_moderation.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات "
+
+#. module: product_review_moderation
+#: model:ir.model,name:product_review_moderation.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__review_count
+msgid "Count"
+msgstr "العدد"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: product_review_moderation
+#. odoo-python
+#: code:addons/product_review_moderation/models/review.py:0
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__partner_id
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+#, python-format
+msgid "Customer"
+msgstr "العميل"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__partner_ref
+msgid "Customer reference"
+msgstr "رقم العميل المرجعي"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_tree
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__display_title
+msgid "Display Title"
+msgstr "العنوان المعروض"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__author_name
+msgid "Display name on website"
+msgstr "الاسم الظاهر في الموقع"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__edited
+msgid "Edited by the customer"
+msgstr "عدّله العميل"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (جهات الاتصال)"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__message_has_error
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__order_id
+msgid ""
+"Latest confirmed order of the customer that contains the product: proof of "
+"purchase."
+msgstr "آخر طلب مؤكد للعميل يحتوي المنتج: دليل الشراء."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Low Ratings (1-2)"
+msgstr "تقييمات منخفضة (1-2)"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__is_low
+msgid "Low rating"
+msgstr "تقييم منخفض"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid ""
+"Low rating: contact the customer if needed. The public reply is shown under "
+"the review on the website."
+msgstr "تقييم منخفض: تواصل مع العميل إن لزم. الرد العلني يظهر تحت التقييم في الموقع."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__partner_phone
+msgid "Mobile"
+msgstr "الهاتف المحمول"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Moderation"
+msgstr "المراجعة"
+
+#. module: product_review_moderation
+#: model:res.groups,name:product_review_moderation.group_review_moderator
+msgid "Moderator"
+msgstr "مشرف"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: product_review_moderation
+#. odoo-python
+#: code:addons/product_review_moderation/models/service.py:0
+#, python-format
+msgid "New review from the website."
+msgstr "تقييم جديد من الموقع."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "No comment"
+msgstr "بدون تعليق"
+
+#. module: product_review_moderation
+#: model_terms:ir.actions.act_window,help:product_review_moderation.action_reviews_pending
+msgid "No review is waiting for moderation"
+msgstr "لا توجد تقييمات تنتظر المراجعة"
+
+#. module: product_review_moderation
+#: model_terms:ir.actions.act_window,help:product_review_moderation.action_reviews_all
+msgid "No reviews yet"
+msgstr "لا توجد تقييمات بعد"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "No title"
+msgstr "بدون عنوان"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__is_low
+msgid "One or two stars: worth a follow-up."
+msgstr "نجمة أو نجمتان: تستحق المتابعة."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_res_config_settings__review_require_purchase
+msgid "Only buyers may review"
+msgstr "التقييم للمشترين فقط"
+
+#. module: product_review_moderation
+#: model:res.groups,comment:product_review_moderation.group_review_api
+msgid ""
+"Only for the user the website connects with: submits customer reviews. Do "
+"not give it to staff."
+msgstr "لمستخدم ربط الموقع فقط: يرسل تقييمات العملاء من الموقع. لا تُعطى للموظفين."
+
+#. module: product_review_moderation
+#. odoo-python
+#: code:addons/product_review_moderation/models/review.py:0
+#, python-format
+msgid "Only review moderators can publish, reject or reset reviews."
+msgstr "نشر التقييمات أو رفضها أو إعادتها للمراجعة لمشرفي التقييمات فقط."
+
+#. module: product_review_moderation
+#. odoo-python
+#: code:addons/product_review_moderation/models/service.py:0
+#, python-format
+msgid "Only the website integration may submit reviews."
+msgstr "إرسال التقييمات لمستخدم ربط الموقع فقط."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_res_config_settings__review_excluded_partner_ids
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.res_config_settings_view_form
+msgid "Partners that may not review"
+msgstr "جهات لا يُقبل تقييمها"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Pending Review"
+msgstr "بانتظار المراجعة"
+
+#. module: product_review_moderation
+#: model:ir.model.fields.selection,name:product_review_moderation.selection__product_review__state__pending
+msgid "Pending review"
+msgstr "بانتظار المراجعة"
+
+#. module: product_review_moderation
+#: model:ir.model,name:product_review_moderation.model_product_template
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Product Category"
+msgstr "فئة المنتج"
+
+#. module: product_review_moderation
+#: model:ir.actions.act_window,name:product_review_moderation.action_products_rating
+#: model:ir.ui.menu,name:product_review_moderation.menu_report_products
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_product_rating_tree
+msgid "Product Ratings"
+msgstr "تقييم المنتجات"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Product Review"
+msgstr "تقييم منتج"
+
+#. module: product_review_moderation
+#: model:ir.actions.act_window,name:product_review_moderation.action_reviews_all
+#: model:ir.module.category,name:product_review_moderation.module_category_review
+#: model:ir.ui.menu,name:product_review_moderation.menu_sale_reviews
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_tree
+msgid "Product Reviews"
+msgstr "تقييمات المنتجات"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__categ_id
+msgid "Product category"
+msgstr "فئة المنتج"
+
+#. module: product_review_moderation
+#: model:ir.model,name:product_review_moderation.model_product_review
+msgid "Product review"
+msgstr "تقييم منتج"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_res_partner__product_review_ids
+#: model:ir.model.fields,field_description:product_review_moderation.field_res_users__product_review_ids
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.res_config_settings_view_form
+msgid "Product reviews"
+msgstr "تقييمات المنتجات"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Public Reply"
+msgstr "الرد العلني"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__reply
+msgid "Public reply (shown on the website)"
+msgstr "الرد العلني (يظهر في الموقع)"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_tree
+msgid "Publish"
+msgstr "نشر"
+
+#. module: product_review_moderation
+#: model:ir.model.fields.selection,name:product_review_moderation.selection__product_review__state__approved
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Published"
+msgstr "منشور"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__approved_user_id
+msgid "Published by"
+msgstr "نشره"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__approved_date
+msgid "Published on"
+msgstr "تاريخ النشر"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__website_published
+msgid "Published on the website"
+msgstr "منشور في الموقع"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_product__review_count
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_template__review_count
+msgid "Published reviews"
+msgstr "التقييمات المنشورة"
+
+#. module: product_review_moderation
+#: model:res.groups,comment:product_review_moderation.group_review_moderator
+msgid ""
+"Publishes or rejects reviews with an internal reason, and writes the public "
+"reply shown on the website."
+msgstr "ينشر التقييمات أو يرفضها مع سبب داخلي، ويكتب الرد العلني الذي يظهر في الموقع."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__rating
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_tree
+msgid "Rating"
+msgstr "التقييم"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_res_config_settings__review_require_purchase
+msgid ""
+"Refuse reviews from customers who have no confirmed order containing the "
+"product."
+msgstr "رفض تقييمات العملاء الذين ليس لديهم طلب مؤكد يحتوي المنتج."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.res_config_settings_view_form
+msgid ""
+"Refuse reviews from customers without a confirmed order containing the "
+"product."
+msgstr "رفض تقييمات العملاء الذين ليس لديهم طلب مؤكد يحتوي المنتج."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: product_review_moderation
+#: model:ir.model.fields.selection,name:product_review_moderation.selection__product_review__state__rejected
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__reject_reason
+msgid "Rejection reason (internal)"
+msgstr "سبب الرفض (داخلي)"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Rejection reason: not shown to the customer"
+msgstr "سبب الرفض: لا يظهر للعميل"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__reply_user_id
+msgid "Replied by"
+msgstr "صاحب الرد"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__reply_date
+msgid "Reply date"
+msgstr "تاريخ الرد"
+
+#. module: product_review_moderation
+#: model:ir.ui.menu,name:product_review_moderation.menu_reports
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Review"
+msgstr "التقييم"
+
+#. module: product_review_moderation
+#: model:ir.actions.act_window,name:product_review_moderation.action_reviews_report
+#: model:ir.ui.menu,name:product_review_moderation.menu_report_analysis
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_pivot
+msgid "Review Analysis"
+msgstr "تحليل التقييمات"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Review Date"
+msgstr "تاريخ التقييم"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Review date"
+msgstr "تاريخ التقييم"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Review text"
+msgstr "نص التقييم"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_product__review_ids
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_template__review_ids
+#: model:ir.model.fields,field_description:product_review_moderation.field_res_partner__product_review_count
+#: model:ir.model.fields,field_description:product_review_moderation.field_res_users__product_review_count
+#: model:ir.ui.menu,name:product_review_moderation.menu_root
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.partner_form_reviews
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.product_template_form_reviews
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_product_rating_tree
+msgid "Reviews"
+msgstr "التقييمات"
+
+#. module: product_review_moderation
+#: model_terms:ir.actions.act_window,help:product_review_moderation.action_reviews_pending
+msgid ""
+"Reviews arrive from the website and stay hidden until they are published "
+"here."
+msgstr "تصل التقييمات من الموقع وتبقى مخفية حتى تُنشر هنا."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_graph
+msgid "Reviews over Time"
+msgstr "التقييمات عبر الزمن"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_product__review_pending_count
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_template__review_pending_count
+msgid "Reviews waiting for moderation"
+msgstr "تقييمات بانتظار المراجعة"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__order_id
+msgid "Sales order"
+msgstr "أمر البيع"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Search Reviews"
+msgstr "بحث في التقييمات"
+
+#. module: product_review_moderation
+#: model:res.groups,comment:product_review_moderation.group_review_viewer
+msgid ""
+"Sees the reviews, their reports and the average rating of each product, "
+"without editing."
+msgstr "يرى التقييمات وتقاريرها ومتوسط تقييم كل منتج، دون تعديل."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__author_name
+msgid "Shown on the website instead of the full name."
+msgstr "يظهر في الموقع بدل الاسم الكامل."
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__stars
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Stars"
+msgstr "النجوم"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__state
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid "Thank you for your review! ... (shown publicly under the review)"
+msgstr "شكراً لتقييمك! ... (يظهر علناً تحت التقييم)"
+
+#. module: product_review_moderation
+#. odoo-python
+#: code:addons/product_review_moderation/models/service.py:0
+#, python-format
+msgid "The customer edited the review on the website."
+msgstr "عدّل العميل تقييمه من الموقع."
+
+#. module: product_review_moderation
+#: model:ir.model.constraint,message:product_review_moderation.constraint_product_review_rating_range
+msgid "The rating must be between 1 and 5."
+msgstr "التقييم من 1 إلى 5."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_form
+msgid ""
+"The review will be hidden from the website. Did you write the rejection "
+"reason?"
+msgstr "سيُخفى التقييم من الموقع. هل كتبت سبب الرفض؟"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "This Month"
+msgstr "هذا الشهر"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__title
+msgid "Title"
+msgstr "العنوان"
+
+#. module: product_review_moderation
+#: model:ir.actions.act_window,name:product_review_moderation.action_reviews_pending
+#: model:ir.ui.menu,name:product_review_moderation.menu_pending
+msgid "To Review"
+msgstr "للمراجعة"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_product_rating_tree
+msgid "Total"
+msgstr "المجموع"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__product_id
+msgid "Variant"
+msgstr "المتغيّر"
+
+#. module: product_review_moderation
+#: model:res.groups,name:product_review_moderation.group_review_viewer
+msgid "Viewer"
+msgstr "اطلاع"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,field_description:product_review_moderation.field_product_review__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: product_review_moderation
+#: model:ir.model.fields,help:product_review_moderation.field_product_review__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل في الموقع"
+
+#. module: product_review_moderation
+#: model:res.groups,name:product_review_moderation.group_review_api
+msgid "Website integration (technical)"
+msgstr "ربط الموقع (تقني)"
+
+#. module: product_review_moderation
+#: model:ir.model,name:product_review_moderation.model_product_review_service
+msgid "Website product review service"
+msgstr "خدمة تقييمات المنتجات للموقع"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "With Comment"
+msgstr "فيها تعليق"
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.view_review_search
+msgid "Without Reply"
+msgstr "بدون رد"
+
+#. module: product_review_moderation
+#. odoo-python
+#: code:addons/product_review_moderation/models/review.py:0
+#, python-format
+msgid "Write the rejection reason first (it is not shown to the customer)."
+msgstr "اكتب سبب الرفض أولاً (لا يظهر للعميل)."
+
+#. module: product_review_moderation
+#: model_terms:ir.ui.view,arch_db:product_review_moderation.res_config_settings_view_form
+msgid "e.g. 7, 12"
+msgstr "مثال: 7, 12"

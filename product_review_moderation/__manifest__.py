@@ -1,0 +1,23 @@
+{
+    'name': 'Product Review Moderation',
+    'version': '17.0.1.0.0',
+    'summary': 'Product ratings and reviews sent by an external website: moderation queue, public reply, reports',
+    'author': 'Mohamed Ali Abohsan',
+    'website': 'https://github.com/DevMohamedAli/odoo17-product-review-moderation',
+    'license': 'LGPL-3',
+    'category': 'Sales/Sales',
+    'depends': ['sale', 'mail'],
+    'data': [
+        'data/ir_config_parameter.xml',
+        'security/review_groups.xml',
+        'security/ir.model.access.csv',
+        'views/review_views.xml',
+        'views/product_views.xml',
+        'views/partner_views.xml',
+        'views/res_config_settings_views.xml',
+        'views/menus.xml',
+    ],
+    'images': ['static/description/banner.png'],
+    'application': True,
+    'installable': True,
+}
